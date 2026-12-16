@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orlantech Innovations — Digital Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@700;900&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'DM Sans', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-left: #0B0B0C;
+            --bg-right: #F59E0B;
+            --ink-left: #F8FAFC;
+            --ink-right: #140D05;
+            --tile-bg: #141417;
+            --tile-accent: #F59E0B;
+            --hero-font: 'Space Grotesk', sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+        }
+
+        body {
+            margin: 0;
+            overflow-x: hidden;
+            background: var(--bg-left);
+            color: var(--ink-left);
+            font-family: var(--hero-font);
+        }
+
+        #bg-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-layer {
+            position: absolute;
+            inset: 0;
+            will-change: clip-path;
+        }
+
+        #bg-left-layer {
+            background: var(--bg-left);
+            z-index: 1;
+        }
+
+        #bg-right-layer {
+            background: var(--bg-right);
+            z-index: 2;
+        }
+
+        .glossy-tile {
+            position: relative;
+            background:
+                radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.32), transparent 44%),
+                linear-gradient(150deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.45)),
+                var(--tile-bg);
+            box-shadow:
+                0 24px 44px -14px rgba(0, 0, 0, 0.55),
+                inset 0 1px 1px rgba(255, 255, 255, 0.35);
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .headline {
+            line-height: 0.94;
+            letter-spacing: -0.045em;
+        }
+
+        .char {
+            display: inline-block;
+            will-change: opacity;
+        }
+
+        .space {
+            display: inline-block;
+            width: 0.28em;
+        }
+
+        .look-btn[aria-pressed="true"] {
+            background: #FFFFFF;
+            color: #111113;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col justify-between relative antialiased">
+    <div id="bg-stage" aria-hidden="true">
+        <div id="bg-left-layer" class="bg-layer"></div>
+        <div id="bg-right-layer" class="bg-layer"></div>
+    </div>
+
+    <!-- Pendulum cord & tile -->
+    <div class="fixed inset-0 z-20 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div id="pivot" class="absolute top-0 left-1/2 -translate-x-1/2 w-0 h-0">
+            <div id="arm" class="origin-top flex flex-col items-center will-change-transform"
+                style="transform: rotate(14deg);">
+                <div id="cord"
+                    class="w-[1.25px] h-[36vh] sm:h-[40vh] md:h-[43vh] bg-white/80 shadow-[0_0_6px_rgba(0,0,0,0.35)]">
+                </div>
+                <button id="tile" type="button" aria-label="Grab and throw the logo tile to swing"
+                    class="glossy-tile pointer-events-auto cursor-grab active:cursor-grabbing -mt-1 w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-[24px] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                    <span
+                        class="absolute -top-1.5 w-3.5 h-3.5 rounded-full bg-white border-2 border-neutral-900"></span>
+                    <span id="tile-logo" class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14"
+                        style="color: var(--tile-accent);"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-30 w-full px-4 sm:px-8 pt-5 sm:pt-7 text-white">
+        <div class="mx-auto max-w-6xl flex flex-col gap-3.5">
+            <div class="flex items-center justify-between gap-4">
+                <a href="#top" class="flex items-center gap-2.5 no-underline text-white">
+                    <span id="nav-logo"
+                        class="w-8 h-8 rounded-lg bg-black/45 border border-white/15 flex items-center justify-center"
+                        style="color: var(--tile-accent);"></span>
+                    <span id="brand-name" class="text-sm sm:text-base font-bold tracking-tight">Orlantech
+                        Innovations</span>
+                </a>
+
+                <div class="flex items-center gap-2 sm:gap-4 text-xs font-semibold">
+                    <a href="#work" class="hidden sm:inline text-white/80 hover:text-white no-underline">Work</a>
+                    <a href="#services"
+                        class="hidden sm:inline text-white/80 hover:text-white no-underline">Services</a>
+                    <a href="#contact"
+                        class="rounded-full bg-white text-neutral-950 px-4 py-1.5 font-bold no-underline hover:bg-white/90 transition">
+                        Start a project
+                    </a>
+                </div>
+            </div>
+
+            <!-- 8 Clean Looks -->
+            <nav aria-label="Site looks" class="flex justify-center">
+                <div id="looks-bar"
+                    class="inline-flex items-center gap-1 bg-black/45 backdrop-blur-md border border-white/15 p-1 rounded-full max-w-full overflow-x-auto">
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero: static headline split by the swinging cord without text swapping -->
+    <main id="top"
+        class="relative z-10 flex-1 flex items-end justify-center px-4 sm:px-8 pt-44 sm:pt-52 pb-10 sm:pb-14 text-center">
+        <div class="w-full max-w-4xl mx-auto">
+            <div
+                class="relative mx-auto min-h-[5.5rem] sm:min-h-[8rem] md:min-h-[10rem] flex items-center justify-center">
+                <h1 id="left-text-layer"
+                    class="headline font-black uppercase text-[2.3rem] sm:text-[3.8rem] md:text-[5rem] lg:text-[5.8rem] w-full"
+                    style="color: var(--ink-left);"></h1>
+                <p id="right-text-layer" aria-hidden="true"
+                    class="headline font-black uppercase text-[2.3rem] sm:text-[3.8rem] md:text-[5rem] lg:text-[5.8rem] w-full absolute inset-0 flex items-center justify-center flex-wrap pointer-events-none"
+                    style="color: var(--ink-right);"></p>
+            </div>
+
+            <p class="mt-4 sm:mt-5 max-w-md mx-auto text-xs sm:text-sm font-medium opacity-80">
+                Websites and web systems built for clarity and speed.
+            </p>
+
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <a href="#work"
+                    class="inline-flex items-center gap-2 rounded-full bg-neutral-950 text-white px-5 py-2.5 text-xs sm:text-sm font-bold no-underline shadow-lg hover:scale-[1.02] active:scale-95 transition">
+                    <span>See web builds</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+                <button id="swing-btn" type="button"
+                    class="rounded-full bg-black/35 hover:bg-black/50 text-white border border-white/20 px-4 py-2.5 text-xs sm:text-sm font-bold transition active:scale-95">
+                    Swing tile
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="relative z-30 w-full px-4 sm:px-8 pb-5 text-white/80 text-xs font-medium">
+        <div class="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>Drag or swing the tile to wipe colors across the hero.</span>
+            <span id="active-look-label" class="font-semibold">Amber</span>
+        </div>
+    </footer>
+
+    <script>
+        (() => {
+            const HEADLINE = "NEED A WEBSITE?";
+
+            const LOGOS = {
+                orbit: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none"><ellipse cx="32" cy="32" rx="23" ry="10" transform="rotate(-28 32 32)" stroke="currentColor" stroke-width="4.5"/><circle cx="32" cy="32" r="6.5" fill="currentColor"/></svg>`,
+                box: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none"><rect x="13" y="13" width="38" height="38" rx="9" stroke="currentColor" stroke-width="4.5"/><circle cx="32" cy="32" r="6" fill="currentColor"/></svg>`,
+                bolt: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none"><path d="M35 9L17 35H31L29 55L47 29H33L35 9Z" fill="currentColor"/></svg>`,
+                ring: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none"><circle cx="32" cy="32" r="19" stroke="currentColor" stroke-width="4.5"/><circle cx="32" cy="32" r="6" fill="currentColor"/></svg>`
+            };
+
+            const LOOKS = [
+                { name: "Amber", brand: "Orlantech Innovations", logo: "orbit", font: "'Space Grotesk', sans-serif", tileBg: "#141417", accent: "#F59E0B", bgLeft: "#0B0B0C", bgRight: "#F59E0B", inkLeft: "#F8FAFC", inkRight: "#140D05" },
+                { name: "Slate", brand: "Orlantech Work", logo: "box", font: "'DM Sans', sans-serif", tileBg: "#0F172A", accent: "#38BDF8", bgLeft: "#0F172A", bgRight: "#E2E8F0", inkLeft: "#F8FAFC", inkRight: "#0F172A" },
+                { name: "Paper", brand: "Orlantech Studio", logo: "ring", font: "'Playfair Display', Georgia, serif", tileBg: "#18181B", accent: "#18181B", bgLeft: "#F5F4EF", bgRight: "#18181B", inkLeft: "#141413", inkRight: "#F5F4EF" },
+                { name: "Forest", brand: "Orlantech Systems", logo: "orbit", font: "'Space Grotesk', sans-serif", tileBg: "#0B1F17", accent: "#86EFAC", bgLeft: "#0D241B", bgRight: "#DCFCE7", inkLeft: "#F0FDF4", inkRight: "#0D241B" },
+                { name: "Sand", brand: "Orlantech Design", logo: "ring", font: "'DM Sans', sans-serif", tileBg: "#1F1A14", accent: "#B45309", bgLeft: "#EDE6D8", bgRight: "#292018", inkLeft: "#231B14", inkRight: "#F7F3EB" },
+                { name: "Cobalt", brand: "Orlantech Web", logo: "box", font: "'Space Grotesk', sans-serif", tileBg: "#0B132B", accent: "#93C5FD", bgLeft: "#111C3A", bgRight: "#DBEAFE", inkLeft: "#F8FAFC", inkRight: "#111C3A" },
+                { name: "Graphite", brand: "Orlantech Core", logo: "bolt", font: "'DM Sans', sans-serif", tileBg: "#111113", accent: "#E4E4E7", bgLeft: "#141416", bgRight: "#27272A", inkLeft: "#F4F4F5", inkRight: "#FFFFFF" },
+                { name: "Terracotta", brand: "Orlantech Lab", logo: "bolt", font: "'Space Grotesk', sans-serif", tileBg: "#1E110D", accent: "#FDBA74", bgLeft: "#2A1610", bgRight: "#FFEDD5", inkLeft: "#FFF7ED", inkRight: "#2A1610" }
+            ];
+
+            const $ = (id) => document.getElementById(id);
+            const body = document.body;
+            const pivot = $("pivot");
+            const arm = $("arm");
+            const cord = $("cord");
+            const tile = $("tile");
+            const bgRightLayer = $("bg-right-layer");
+            const leftTextLayer = $("left-text-layer");
+            const rightTextLayer = $("right-text-layer");
+            const looksBar = $("looks-bar");
+
+            let lookIdx = 0;
+            let leftSpans = [];
+            let rightSpans = [];
+
+            function buildChars(container, text) {
+                container.replaceChildren();
+                const list = [];
+                for (const ch of text) {
+                    const span = document.createElement("span");
+                    if (ch === " ") {
+                        span.className = "space";
+                        span.setAttribute("aria-hidden", "true");
+                    } else {
+                        span.className = "char";
+                        span.textContent = ch;
+                        list.push(span);
+                    }
+                    container.appendChild(span);
+                }
+                return list;
+            }
+
+            leftSpans = buildChars(leftTextLayer, HEADLINE);
+            rightSpans = buildChars(rightTextLayer, HEADLINE);
+
+            function renderLooks() {
+                looksBar.replaceChildren();
+                LOOKS.forEach((look, idx) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "look-btn shrink-0 rounded-full px-3 py-1 text-[11px] font-bold text-white/80 hover:text-white transition";
+                    btn.textContent = look.name;
+                    btn.setAttribute("aria-pressed", String(idx === lookIdx));
+                    btn.addEventListener("click", () => selectLook(idx));
+                    looksBar.appendChild(btn);
+                });
+            }
+
+            function selectLook(idx) {
+                lookIdx = ((idx % LOOKS.length) + LOOKS.length) % LOOKS.length;
+                const look = LOOKS[lookIdx];
+                const logoSvg = LOGOS[look.logo] || LOGOS.orbit;
+
+                body.style.setProperty("--bg-left", look.bgLeft);
+                body.style.setProperty("--bg-right", look.bgRight);
+                body.style.setProperty("--ink-left", look.inkLeft);
+                body.style.setProperty("--ink-right", look.inkRight);
+                body.style.setProperty("--tile-bg", look.tileBg);
+                body.style.setProperty("--tile-accent", look.accent);
+                body.style.setProperty("--hero-font", look.font);
+
+                $("brand-name").textContent = look.brand;
+                $("active-look-label").textContent = look.name;
+                $("nav-logo").innerHTML = logoSvg;
+                $("tile-logo").innerHTML = logoSvg;
+
+                renderLooks();
+                angularVel += angle >= 0 ? -1.1 : 1.1;
+            }
+
+            let angle = 0.22;
+            let angularVel = 0.65;
+            let dragging = false;
+            let pointerId = null;
+            let lastAngle = 0;
+            let lastTime = 0;
+            let throwVel = 0;
+            let lastFrame = performance.now();
+
+            function getPointerAngle(x, y) {
+                const rect = pivot.getBoundingClientRect();
+                return Math.atan2(-(x - rect.left), Math.max(24, y - rect.top));
+            }
+
+            tile.addEventListener("pointerdown", (e) => {
+                dragging = true;
+                pointerId = e.pointerId;
+                tile.setPointerCapture(pointerId);
+                angularVel = 0;
+                throwVel = 0;
+                lastAngle = getPointerAngle(e.clientX, e.clientY);
+                lastTime = performance.now();
+            });
+
+            window.addEventListener("pointermove", (e) => {
+                if (!dragging || e.pointerId !== pointerId) return;
+                const now = performance.now();
+                const dt = Math.max((now - lastTime) / 1000, 0.008);
+                const next = Math.max(-1.3, Math.min(1.3, getPointerAngle(e.clientX, e.clientY)));
+                const instVel = (next - lastAngle) / dt;
+                throwVel = throwVel * 0.45 + instVel * 0.55;
+                angle = next;
+                lastAngle = next;
+                lastTime = now;
+            });
+
+            function release(e) {
+                if (!dragging || e.pointerId !== pointerId) return;
+                dragging = false;
+                if (tile.hasPointerCapture(e.pointerId)) tile.releasePointerCapture(e.pointerId);
+                pointerId = null;
+                angularVel = Math.max(-7.2, Math.min(7.2, throwVel * 0.85));
+            }
+
+            window.addEventListener("pointerup", release);
+            window.addEventListener("pointercancel", release);
+
+            tile.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    angularVel += angle >= 0 ? -2.8 : 2.8;
+                }
+            });
+
+            $("swing-btn").addEventListener("click", () => {
+                angularVel += angle >= 0 ? -4.0 : 4.0;
+            });
+
+            function updateWiper() {
+                const pRect = pivot.getBoundingClientRect();
+                const cRect = cord.getBoundingClientRect();
+                const len = Math.max(40, cRect.height);
+                const px = pRect.left;
+                const py = pRect.top;
+                const bx = px - len * Math.sin(angle);
+                const by = py + len * Math.cos(angle);
+                const vx = bx - px;
+                const vy = by - py;
+
+                const mag = Math.hypot(vx, vy) || 1;
+                const ux = vx / mag;
+                const uy = vy / mag;
+                const nx = -uy;
+                const ny = ux;
+                const span = Math.max(window.innerWidth, window.innerHeight) * 4;
+
+                const x1 = px - ux * span;
+                const y1 = py - uy * span;
+                const x2 = px + ux * span;
+                const y2 = py + uy * span;
+                const x3 = x2 + nx * span;
+                const y3 = y2 + ny * span;
+                const x4 = x1 + nx * span;
+                const y4 = y1 + ny * span;
+
+                bgRightLayer.style.clipPath = `polygon(${x1}px ${y1}px, ${x2}px ${y2}px, ${x3}px ${y3}px, ${x4}px ${y4}px)`;
+
+                for (let i = 0; i < leftSpans.length; i++) {
+                    const lEl = leftSpans[i];
+                    const rEl = rightSpans[i];
+                    if (!lEl || !rEl) continue;
+                    const r = lEl.getBoundingClientRect();
+                    const cx = r.left + r.width * 0.5;
+                    const cy = r.top + r.height * 0.5;
+                    const onRightSide = (cx - px) * vy - (cy - py) * vx >= 0;
+                    lEl.style.opacity = onRightSide ? "0" : "1";
+                    rEl.style.opacity = onRightSide ? "1" : "0";
+                }
+            }
+
+            function tick(now) {
+                const dt = Math.min((now - lastFrame) / 1000, 0.05);
+                lastFrame = now;
+
+                if (!dragging) {
+                    angularVel += -(9.81 / 1.8) * Math.sin(angle) * dt;
+                    angularVel *= 0.995;
+                    angle += angularVel * dt;
+
+                    if (Math.abs(angularVel) < 0.025 && Math.abs(angle) < 0.08) {
+                        angularVel += angle >= 0 ? -0.04 : 0.04;
+                    }
+                }
+
+                arm.style.transform = `rotate(${(angle * 180 / Math.PI).toFixed(3)}deg)`;
+                updateWiper();
+                requestAnimationFrame(tick);
+            }
+
+            window.addEventListener("resize", updateWiper);
+            selectLook(0);
+            updateWiper();
+            requestAnimationFrame(tick);
+        })();
+    </script>
+</body>
+
+</html>
